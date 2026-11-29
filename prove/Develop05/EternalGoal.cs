@@ -16,7 +16,10 @@ public class EternalGoal : Goal
         return _pointValue;
     }
 
-    public int GetTimesCompleted() => _timesCompleted;
+    public int GetTimesCompleted()
+    {
+        return _timesCompleted;
+    }
 
     public override void Display()
     {

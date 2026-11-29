@@ -17,7 +17,10 @@ public class ChecklistGoal : Goal
 
     public override int Complete()
     {
-        if (_completed) return 0;
+        if (_completed)
+        {
+            return 0;
+        }
 
         _timesCompleted++;
         int pointsEarned = _pointValue;
@@ -31,9 +34,20 @@ public class ChecklistGoal : Goal
         return pointsEarned;
     }
 
-    public int GetBonus() => _bonus;
-    public int GetTimesCompleted() => _timesCompleted;
-    public int GetCompletionRequirement() => _completionRequirement;
+    public int GetBonus()
+    {
+        return _bonus;
+    }
+
+    public int GetTimesCompleted()
+    {
+        return _timesCompleted;
+    }
+
+    public int GetCompletionRequirement()
+    {
+        return _completionRequirement;
+    }
 
     public override void Display()
     {

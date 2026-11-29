@@ -9,8 +9,15 @@ public class Milestones
         _pointCost = pointCost;
     }
 
-    public string GetName() => _name;
-    public int GetPointRequirement() => _pointCost;
+    public string GetName()
+    {
+        return _name;
+    }
+
+    public int GetPointRequirement()
+    {
+        return _pointCost;
+    }
 
     public string GetSaveInfo()
     {

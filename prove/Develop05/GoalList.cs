@@ -23,11 +23,30 @@ public class GoalList
         };
     }
 
-    public void AddGoal(Goal goal) => _goalList.Add(goal);
-    public void RemoveGoal(Goal goal) => _goalList.Remove(goal);
-    public List<Goal> GetGoalList() => _goalList;
-    public List<Milestones> GetEarnedMilestones() => _milestonesEarned;
-    public int GetPoints() => _pointsEarned;
+    public void AddGoal(Goal goal)
+    {
+        _goalList.Add(goal);
+    }
+
+    public void RemoveGoal(Goal goal)
+    {
+        _goalList.Remove(goal);
+    }
+
+    public List<Goal> GetGoalList()
+    {
+        return _goalList;
+    }
+
+    public List<Milestones> GetEarnedMilestones()
+    {
+        return _milestonesEarned;
+    }
+
+    public int GetPoints()
+    {
+        return _pointsEarned;
+    }
 
     public void AddPoints(int points)
     {
@@ -37,12 +56,25 @@ public class GoalList
 
     private void CheckMilestones()
     {
-        foreach (var milestone in _existingMilestones)
+        foreach (Milestones milestone in _existingMilestones)
         {
-            if (_pointsEarned >= milestone.GetPointRequirement() && !_milestonesEarned.Exists(m => m.GetName() == milestone.GetName()))
+            if (_pointsEarned >= milestone.GetPointRequirement())
             {
-                _milestonesEarned.Add(milestone);
-                Console.WriteLine($"\n*** MILESTONE UNLOCKED: {milestone.GetName()} ({milestone.GetPointRequirement()} pts)! ***");
+                bool alreadyEarned = false;
+                foreach (Milestones earned in _milestonesEarned)
+                {
+                    if (earned.GetName() == milestone.GetName())
+                    {
+                        alreadyEarned = true;
+                        break;
+                    }
+                }
+
+                if (!alreadyEarned)
+                {
+                    _milestonesEarned.Add(milestone);
+                    Console.WriteLine($"\n*** MILESTONE UNLOCKED: {milestone.GetName()} ({milestone.GetPointRequirement()} pts)! ***");
+                }
             }
         }
     }

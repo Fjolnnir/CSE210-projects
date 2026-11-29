@@ -18,9 +18,20 @@ public abstract class Goal
     public abstract int Complete();
     public abstract string GetSaveInfo();
 
-    public string GetName() => _name;
-    public int GetPointValue() => _pointValue;
-    public bool IsCompleted() => _completed;
+    public string GetName()
+    {
+        return _name;
+    }
+
+    public int GetPointValue()
+    {
+        return _pointValue;
+    }
+
+    public bool IsCompleted()
+    {
+        return _completed;
+    }
 
     public virtual void Display()
     {
